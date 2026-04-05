@@ -1,0 +1,72 @@
+# Task Riset - Singkat dan fokus
+research_task:
+  description: >
+    Riset topik: {topic}
+
+    Tugas:
+    1. Kumpulkan 5 poin utama tentang topik
+    2. Cari 3 fakta/statistik pendukung
+    3. Tentukan 3 keyword untuk SEO
+  expected_output: >
+    - 5 poin utama topik
+    - 3 fakta pendukung
+    - 3 keyword SEO
+  agent: researcher
+
+# Task Menulis - Langsung dan efisien
+writing_task:
+  description: >
+    Tulis artikel tentang: {topic}
+
+    Berdasarkan hasil riset, tulis artikel dengan:
+    1. Judul menarik
+    2. Pendahuluan singkat 
+    3. 3-4 subheading dengan konten
+    4. Kesimpulan
+    Target: 500-800 kata
+  expected_output: >
+    Artikel markdown lengkap dengan judul, subheading, dan kesimpulan.
+  agent: writer
+
+# Task Editing - Final check cepat
+editing_task:
+  description: >
+    Review dan finalisasi artikel tentang {topic}.
+
+    Checklist:
+    1. Perbaiki typo/grammar jika ada
+    2. Pastikan alur artikel jelas
+    3. Output artikel final saja
+  expected_output: >
+    Artikel final dalam markdown, siap publish.
+  agent: editor
+  output_file: artikel_final.md
+
+# Task Fast Check - Verifikasi cepat dengan bukti validasi
+fast_check_task:
+  description: >
+    Validasi artikel tentang: {topic}
+
+    Lakukan verifikasi dengan bukti:
+    1. Identifikasi 3-5 klaim/fakta utama dalam artikel
+    2. Untuk setiap fakta, berikan status validasi (VALID/TIDAK VALID/PERLU VERIFIKASI)
+    3. Berikan bukti atau alasan untuk setiap validasi
+    4. Cek konsistensi informasi antar bagian artikel
+    Prioritas: KECEPATAN dengan BUKTI
+  expected_output: >
+    ## Hasil Validasi
+
+    **Status Keseluruhan:** OK/PERLU REVISI
+
+    ### Fakta yang Diverifikasi:
+    1. [Fakta 1] - Status: VALID/TIDAK VALID
+       Bukti: [penjelasan singkat]
+    2. [Fakta 2] - Status: VALID/TIDAK VALID
+       Bukti: [penjelasan singkat]
+    3. [Fakta 3] - Status: VALID/TIDAK VALID
+       Bukti: [penjelasan singkat]
+
+    ### Konsistensi: OK/Ada Masalah
+
+    ### Catatan Tambahan: (jika ada)
+  agent: fast_checker
