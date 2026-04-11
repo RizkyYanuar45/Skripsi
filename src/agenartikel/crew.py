@@ -8,8 +8,8 @@ from typing import List
 deepseek_llm = LLM(
     model="deepseek/deepseek-chat",
     api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    temperature=0.7,  # Lebih rendah = lebih cepat dan konsisten
-    max_tokens=2000,  # Batasi output untuk kecepatan
+    temperature=0.8,  # Sedikit lebih kreatif untuk konten pilar yang menarik
+    max_tokens=8000,  # Batas maksimal untuk artikel 'Epic' 2000+ kata
 )
 
 @CrewBase
@@ -62,8 +62,8 @@ class Agenartikel():
         fast_llm = LLM(
             model="deepseek/deepseek-chat",
             api_key=os.environ.get("DEEPSEEK_API_KEY"),
-            temperature=0.5,  # Lebih rendah = lebih cepat dan konsisten
-            max_tokens=500,   # Output minimal untuk kecepatan
+            temperature=0.4,  # Sangat rendah untuk akurasi pengecekan fakta maksimal
+            max_tokens=2000,   # Batas output lebih besar untuk validasi mendalam
         )
         return Agent(
             config=self.agents_config['fast_checker'],

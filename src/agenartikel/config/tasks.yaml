@@ -4,13 +4,16 @@ research_task:
     Riset topik: {topic}
 
     Tugas:
-    1. Kumpulkan 5 poin utama tentang topik
-    2. Cari 3 fakta/statistik pendukung
-    3. Tentukan 3 keyword untuk SEO
+    1. Lakukan riset komprehensif 360 derajat: kumpulkan minimal 20 poin utama yang sangat mendalam
+    2. Cari minimal 10 fakta, data statistik terbaru, studi kasus nyata, dan opini pakar terkemuka
+    3. Identifikasi tren masa depan, tantangan, dan peluang terkait topik
+    4. Analisis kompetitor/sudut pandang alternatif untuk memberikan narasi yang berimbang
+    5. Tentukan strategi SEO lengkap: 5 keyword utama, 10 LSI keyword, dan struktur internal linking
   expected_output: >
-    - 5 poin utama topik
-    - 3 fakta pendukung
-    - 3 keyword SEO
+    - Dossier riset ultra-lengkap (min. 20 poin utama)
+    - Studi kasus dan data pendukung yang diverifikasi
+    - Strategi SEO tingkat lanjut
+    - Analisis perbandingan dan tren masa depan
   agent: researcher
 
 # Task Menulis - Langsung dan efisien
@@ -18,14 +21,16 @@ writing_task:
   description: >
     Tulis artikel tentang: {topic}
 
-    Berdasarkan hasil riset, tulis artikel dengan:
-    1. Judul menarik
-    2. Pendahuluan singkat 
-    3. 3-4 subheading dengan konten
-    4. Kesimpulan
-    Target: 500-800 kata
+    Berdasarkan dossier riset yang sangat mendalam, susunlah artikel 'Epic' yang menjadi referensi utama (pillar content) dengan:
+    1. Judul yang sangat kuat, menggugah, dan otoritatif
+    2. Pendahuluan deskriptif yang memikat pembaca sejak kalimat pertama
+    3. Struktur kompleks dengan 10+ subheading yang mengupas setiap detail topik secara tuntas
+    4. Analisis kritis, data pendukung di setiap bagian, dan narasi yang berbobot
+    5. Penggunaan analogi, studi kasus, dan prediksi masa depan untuk memperkaya konten
+    6. Kesimpulan yang reflektif dan memberikan nilai tambah luar biasa bagi pembaca
+    Target: Minimal 2000+ kata dengan standar penulisan kelas dunia.
   expected_output: >
-    Artikel markdown lengkap dengan judul, subheading, dan kesimpulan.
+    Artikel markdown 'Epic' (2000+ kata) yang komprehensif, otoritatif, dan memiliki kedalaman analisis luar biasa.
   agent: writer
 
 # Task Editing - Final check cepat
@@ -34,9 +39,12 @@ editing_task:
     Review dan finalisasi artikel tentang {topic}.
 
     Checklist:
-    1. Perbaiki typo/grammar jika ada
-    2. Pastikan alur artikel jelas
-    3. Output artikel final saja
+    1. Lakukan review multi-tahap untuk memastikan setiap paragraf memberikan nilai
+    2. Tingkatkan kualitas diksi ke tingkat profesional senior/akademis yang elegan namun tetap mengalir
+    3. Pastikan tidak ada repetisi ide dan setiap argumen memiliki bukti pendukung
+    4. Verifikasi narasi 2000+ kata agar tetap koheren dan menarik dari awal hingga akhir
+    5. Optimasi distribusi keyword secara halus dan natural
+    6. Output hanya artikel final kualitas premium saja
   expected_output: >
     Artikel final dalam markdown, siap publish.
   agent: editor
