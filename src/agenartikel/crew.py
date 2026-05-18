@@ -6,7 +6,7 @@ from typing import List
 
 # Konfigurasi DeepSeek LLM dengan parameter optimasi
 deepseek_llm = LLM(
-    model="deepseek/deepseek-chat",
+    model="deepseek/deepseek-v4-flash",
     api_key=os.environ.get("DEEPSEEK_API_KEY"),
     temperature=0.8,  # Sedikit lebih kreatif untuk konten pilar yang menarik
     max_tokens=8000,  # Batas maksimal untuk artikel 'Epic' 2000+ kata

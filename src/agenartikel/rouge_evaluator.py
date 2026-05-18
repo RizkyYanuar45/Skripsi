@@ -1,9 +1,6 @@
-"""
-ROUGE Evaluator Module
-Modul untuk mengevaluasi kualitas artikel menggunakan metrik ROUGE.
-"""
-
+import os
 from rouge_score import rouge_scorer
+from crewai import LLM
 
 
 def calculate_rouge_scores(reference: str, candidate: str) -> dict:
@@ -62,3 +59,53 @@ def get_rouge_summary(rouge_scores: dict) -> str:
     summary_lines.append(f"  Average F1: {avg_f1:.2f}")
     
     return "\n".join(summary_lines)
+
+
+def get_rouge_ai_summary(rouge_scores: dict) -> str:
+    """
+    Menggunakan AI Agent (ROUGE Score Analyst) untuk memberikan kesimpulan 
+    berdasarkan skor ROUGE.
+    
+    Args:
+        rouge_scores: Dictionary hasil dari calculate_rouge_scores
+        
+    Returns:
+        String kesimpulan naratif dari AI
+    """
+    # Inisialisasi LLM untuk summarization
+    # Menggunakan setting yang mirip dengan fast_checker untuk konsistensi
+    summarizer_llm = LLM(
+        model="deepseek/deepseek-v4-flash",
+        api_key=os.environ.get("DEEPSEEK_API_KEY"),
+        temperature=0.4,
+        max_tokens=1000,
+    )
+    
+    # Format skor untuk prompt
+    scores_text = ""
+    for metric, values in rouge_scores.items():
+        scores_text += f"- {metric.upper()}: Precision={values['precision']}, Recall={values['recall']}, F1-Score={values['fmeasure']}\n"
+    
+    prompt = f"""
+    Kamu adalah seorang ROUGE Score Analyst, pakar evaluasi kualitas teks menggunakan metrik NLP.
+    
+    Tugasmu adalah memberikan kesimpulan hasil evaluasi artikel berdasarkan skor ROUGE berikut:
+    {scores_text}
+    
+    Berikan analisis singkat dan padat (maksimal 2 paragraf) dalam Bahasa Indonesia yang mencakup:
+    1. Interpretasi kualitas artikel (seberapa efektif artikel merangkum referensi riset).
+    2. Analisis teknis singkat:
+       - ROUGE-1 (kosa kata/unigram)
+       - ROUGE-2 (frasa/bigram)
+       - ROUGE-L (struktur kalimat/Longest Common Subsequence)
+    3. Kesimpulan akhir: Apakah artikel ini berkualitas tinggi atau perlu perbaikan lebih lanjut?
+    
+    Tuliskan jawaban langsung pada intinya dengan gaya bahasa profesional.
+    """
+    
+    try:
+        # Panggil LLM secara langsung
+        response = summarizer_llm.call([{"role": "user", "content": prompt}])
+        return response
+    except Exception as e:
+        return f"Kesimpulan AI tidak tersedia: {str(e)}"

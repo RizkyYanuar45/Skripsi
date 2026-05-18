@@ -12,7 +12,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 from agenartikel.crew import Agenartikel
-from agenartikel.rouge_evaluator import calculate_rouge_scores
+from agenartikel.rouge_evaluator import calculate_rouge_scores, get_rouge_ai_summary
 
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
@@ -116,11 +116,15 @@ def generate_article():
         # Hitung skor ROUGE
         # Reference: hasil riset, Candidate: artikel final
         rouge_scores = {}
+        rouge_summary = ""
         if research_output and content:
             try:
                 rouge_scores = calculate_rouge_scores(research_output, content)
+                # Generate kesimpulan menggunakan AI Agent role baru
+                rouge_summary = get_rouge_ai_summary(rouge_scores)
             except Exception as rouge_error:
                 rouge_scores = {'error': str(rouge_error)}
+                rouge_summary = f"Gagal menghitung skor: {str(rouge_error)}"
         
         # Extract judul dan bersihkan konten
         title, cleaned_content = extract_title_and_clean_content(content)
@@ -131,6 +135,7 @@ def generate_article():
             'content': cleaned_content,
             'fast_checker': fast_checker_result,
             'rouge_scores': rouge_scores,
+            'rougeScores_summary': rouge_summary,
             'topic': topic
         })
         
